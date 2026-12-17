@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudLabs store</title>
+<meta name="claude:search" content="A storefront website for two Godot 4 game development add-ons: a Retro Shader Pack with 27 PSX, CRT, VHS and palette shaders, and a Survival Building Kit for snap-together base building. It has a home page, a page per product with screenshots, features, requirements, licence and buy button, plus FAQ, support and refund pages. CloudLabs shop with a bold plum and coral look with big screenshots, like an indie asset shop.">
+<meta name="description" content="Godot 4 add-ons: the Retro Shader Pack (27 retro shaders, 75 presets) and the Survival Building Kit (snap-together base building).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#141019);--panel:light-dark(#ffffff,#1f1929);--ink:light-dark(#191521,#f1ecf6);--mute:light-dark(#5b5466,#b6adc2);--line:light-dark(#ddd6cc,#342b40);--plum:#2a1840;--plum2:#3a2358;--coral:#ff5a4e;--coralink:#1a0d0b;--sun:#ffc94a;--todo:light-dark(#fff1b8,#4a3d0c);--todoink:light-dark(#5a4600,#ffe48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.todo{background:var(--todo);color:var(--todoink);border:1.5px dashed currentColor;border-radius:6px;padding:0 6px;font-weight:700;font-size:.85em;white-space:nowrap}
+#prev{background:var(--sun);color:#2a1d00;font-size:14.5px;padding:8px max(5vw,16px);text-align:center}
+#prev[hidden]{display:none}
+header{background:var(--plum);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:Silkscreen,monospace;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:var(--coral);box-shadow:6px 6px 0 var(--sun);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a[aria-current]{background:var(--plum2)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.track:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--plum);color:#fff}
+.hero p.lede{font-size:clamp(17px,1.8vw,20px);max-width:58ch;color:#e3d8f0;margin:0 0 28px}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:20ch}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.pcard{background:var(--plum2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:#fff}
+.pcard img{width:100%;aspect-ratio:630/500;object-fit:cover}
+.pcard .b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard h2{font-size:clamp(24px,2.6vw,30px);margin:0}
+.pcard p{margin:0;color:#e3d8f0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}
+.pp{font-size:22px;font-weight:800;margin-right:auto}
+.btn,.buy{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.buy{background:var(--coral);color:var(--coralink)}
+.buy:hover{filter:brightness(1.07)}
+.btn{background:transparent;color:inherit;border:2px solid currentColor}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.perks b{display:block;font-size:19px;margin-bottom:4px}
+.perks p{margin:0;color:var(--mute)}
+.prod{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}}
+.media{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.media video,.media img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.buybox{background:var(--panel);color:var(--ink);border-radius:14px;padding:24px;position:sticky;top:84px}
+.buybox h1{font-size:clamp(28px,3vw,38px)}
+.price{font-size:34px;font-weight:800;margin:6px 0 14px}.price small{font-size:14px;color:var(--mute);font-weight:600}
+.buybox .buy{width:100%;font-size:18px}
+.phnote{font-size:14px;color:var(--mute);margin:8px 0 0}.phnote[hidden]{display:none}
+.itch{display:inline-block;margin-top:10px;font-weight:600}.itch[hidden]{display:none}
+.facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.facts li{padding:9px 0;border-bottom:1px solid var(--line)}
+.prodhead{background:var(--plum)}
+.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 28px}
+.feat li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.feat span{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,48px)}
+.big{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin:0 0 28px}
+.big div{font-size:15px;color:var(--mute)}.big b{display:block;font-size:clamp(34px,4vw,48px);color:var(--ink);line-height:1}
+.big b em{font-style:normal;color:var(--coral)}
+.gal .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.slide{flex:0 0 min(88%,760px);scroll-snap-align:start;margin:0}
+.slide img{border-radius:12px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.slide figcaption{font-size:14.5px;color:var(--mute);padding-top:6px}
+.galnav{display:flex;align-items:center;gap:12px;margin-top:10px}
+.ghost{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.count{color:var(--mute);font-size:14.5px}
+.alt{background:var(--panel)}
+.ai{background:var(--plum2);color:#fff;border-radius:14px;padding:20px 22px}
+.ai p{margin:.3em 0 0;color:#e3d8f0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 16px;color:var(--mute);max-width:70ch}
+pre{overflow-x:auto;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);padding:16px;border-radius:10px;border:1px solid var(--line)}
+.narrow{max-width:760px}
+.narrow p,.narrow li{max-width:68ch}
+footer{background:var(--plum);color:#d9cde8}
+footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:flex;gap:6px 20px;flex-wrap:wrap}
+footer li a{display:inline-block;padding:10px 0}
+dialog{border:0;border-radius:14px;padding:24px;max-width:min(92vw,440px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgb(20 10 30 / .6)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="prev" hidden>Preview: checkout links and a few details are still placeholders, marked like <span class="todo">this</span>.</div>
+<header><div class="wrap">
+<a class="logo" href="#home"><i aria-hidden="true"></i><span data-name>CloudLabs</span></a>
+<nav aria-label="Main">
+<a href="#home" data-nav="home">Shop</a><a href="#retro-shader-pack" data-nav="retro-shader-pack">Shaders</a><a href="#survival-building-kit" data-nav="survival-building-kit">Building kit</a><a href="#faq" data-nav="faq">FAQ</a><a href="#support" data-nav="support">Support</a>
+</nav></div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+<div class="hero band"><div class="wrap">
+<h1>Godot 4 add-ons for retro looks and survival building</h1>
+<p class="lede">Drop-in packs with full source, ready to use in your own games. Pay once, download straight away, and ship them in as many projects as you like.</p>
+<div class="pcards">
+<article class="pcard"><a href="#retro-shader-pack"><img src="img/rsp/cover.webp" alt="Retro Shader Pack cover: one road scene shown as PSX with CRT, NES palette, thermal and night vision" width="630" height="500"></a>
+<div class="b"><h2>Retro Shader Pack</h2><p>27 shaders and 75 presets: PS1 and N64 materials, CRT, VHS, 8-bit palettes, dither, glitch, night vision and more.</p>
+<div class="row"><span class="pp"><span data-price="retro-shader-pack"></span></span><a class="btn" href="#retro-shader-pack">See the pack</a><a class="buy" data-buy="retro-shader-pack" href="#">Buy</a></div></div></article>
+<article class="pcard"><a href="#survival-building-kit"><img src="img/sbk/cover.webp" alt="Survival Building Kit cover: a wooden hut on a stone foundation with the build crosshair" width="630" height="500"></a>
+<div class="b"><h2>Survival Building Kit</h2><p>Snap-together base building with ghost preview, structural support, collapse, demolish refunds and save/load.</p>
+<div class="row"><span class="pp"><span data-price="survival-building-kit"></span></span><a class="btn" href="#survival-building-kit">See the kit</a><a class="buy" data-buy="survival-building-kit" href="#">Buy</a></div></div></article>
+</div></div></div>
+<div class="band"><div class="wrap perks">
+<div><b>Full source</b><p>Plain GDShader and GDScript you can read, change and learn from.</p></div>
+<div><b>Commercial use</b><p>Use them in unlimited games, paid or free, with no royalties.</p></div>
+<div><b>Instant download</b><p>Checkout by Payhip, which sends your download link as soon as you pay.</p></div>
+<div><b>Made with AI, tested in Godot</b><p>Built with the help of Claude, then run and checked in Godot.</p></div>
+</div></div>
+</section>
+
+<!-- ================= RETRO SHADER PACK ================= -->
+<section class="view" id="v-retro-shader-pack">
+<div class="prodhead band"><div class="wrap prod">
+<div><div class="media"><video src="img/rsp/demo.mp4" poster="img/rsp/demo_poster.webp" autoplay muted loop playsinline aria-label="The demo cycling through retro looks"></video></div>
+<p style="color:#e3d8f0;margin:12px 0 0;font-size:15px">The demo cycles through its 40 named looks. Left and Right switch between them.</p></div>
+<aside class="buybox">
+<h1>Retro Shader Pack for Godot 4</h1>
+<p class="price"><span data-price="retro-shader-pack"></span> <small>USD</small></p>
+<a class="buy" data-buy="retro-shader-pack" href="#">Buy now</a>
+<p class="phnote" data-ph="retro-shader-pack"><span class="todo">Placeholder</span> Checkout link not set yet</p>
+<a class="itch" data-itch="retro-shader-pack" href="#" hidden>Also on itch.io</a>
+<ul class="facts"><li>27 shaders and 75 presets</li><li>Drop-in post stack with 18 effects</li><li>Demo with 40 ready-made looks</li><li>Godot 4.8, Compatibility renderer tested</li><li>GDShader source included</li></ul>
+</aside>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Make your game look like it came out of a 90s console, an old TV or a worn VHS tape</h2>
+<div class="big"><div><b>27</b>shaders</div><div><b>75</b>presets</div><div><b>40</b>looks in the demo</div><div><b>18</b>effects in one post stack</div></div>
+<div class="cols">
+<div><h3>Materials and sky (3D)</h3><ul class="feat" style="grid-template-columns:1fr"><li><b>PSX material</b><span>Vertex snapping, affine texture warping, 15-bit colour and distance fog</span></li><li><b>PSX Gouraud</b><span>Per-vertex lighting, like original PS1 hardware</span></li><li><b>N64 material</b><span>3-point texture filtering, plus chrome and scene-lit presets</span></li><li><b>Retro water</b><span>Pixel caustics, vertex waves, depth colour and shore foam</span></li><li><b>Scrolling lava</b><span>Glowing pixel lava: fire, toxic and energy presets</span></li><li><b>Hologram</b><span>Scanlined, flickering hologram in blue, green or red</span></li><li><b>Dither transparency</b><span>Fade, ghost and dissolve without alpha sorting</span></li><li><b>Retro sky</b><span>Synthwave, 16-bit day, sunset and starry night</span></li></ul></div>
+<div><h3>Screen effects</h3><ul class="feat" style="grid-template-columns:1fr"><li><b>CRT screen</b><span>Curvature, scanlines, shadow mask, vignette, flicker</span></li><li><b>VHS tape</b><span>Wobble, chroma bleed, tracking band, noise</span></li><li><b>NTSC composite</b><span>Colour bleed and composite signal artefacts</span></li><li><b>Old film grain</b><span>Grain, scratches and flicker</span></li><li><b>Retro palettes</b><span>CGA, EGA, C64, NES, PICO-8, ZX Spectrum and more, or your own</span></li><li><b>Ordered dither</b><span>Bayer dither with colour levels or a palette texture</span></li><li><b>1-bit dither</b><span>Two-colour looks: Obra Dinn style, classic Mac, Playdate, engraving</span></li><li><b>Handheld LCD</b><span>Four-shade handheld screen with pixel grid</span></li><li><b>Pixelate</b><span>Low target resolution, aspect kept</span></li><li><b>Phosphor terminal</b><span>Amber, green or white monochrome monitor</span></li><li><b>ASCII terminal</b><span>The scene drawn in text characters</span></li><li><b>Halftone comic</b><span>CMYK dots, pop art, newsprint, engraving lines</span></li><li><b>Digital glitch</b><span>Block shifts, RGB split, scan tears</span></li><li><b>CCTV camera</b><span>Interlacing, sensor noise, rolling bar, blinking REC dot</span></li><li><b>Night vision</b><span>Green or white phosphor, binocular or tube mask</span></li><li><b>Thermal vision</b><span>Iron, rainbow or white-hot</span></li><li><b>Lens fisheye</b><span>Wide, skate-video and peephole lens</span></li><li><b>Retro bloom</b><span>Soft, 80s and dreamy glow</span></li><li><b>Toon outline</b><span>Outlines for a cel-shaded look</span></li></ul></div>
+</div></div></div>
+
+<div class="band alt"><div class="wrap"><h2>Every effect</h2><div class="gal" id="g-rsp">
+<div class="track" tabindex="0" aria-label="Screenshots"><figure class="slide"><img src="img/rsp/looks_grid.webp" alt="20 of the 40 looks in the demo, all on one scene" loading="lazy" decoding="async" width="1280" height="720"><figcaption>20 of the 40 looks in the demo, all on one scene</figcaption></figure><figure class="slide"><img src="img/rsp/crt.webp" alt="CRT screen" loading="lazy" decoding="async" width="1280" height="720"><figcaption>CRT screen</figcaption></figure><figure class="slide"><img src="img/rsp/vhs.webp" alt="VHS tape" loading="lazy" decoding="async" width="1280" height="720"><figcaption>VHS tape</figcaption></figure><figure class="slide"><img src="img/rsp/psx_lit.webp" alt="PSX material" loading="lazy" decoding="async" width="1280" height="720"><figcaption>PSX material</figcaption></figure><figure class="slide"><img src="img/rsp/psx_vertex_lit.webp" alt="PSX Gouraud material" loading="lazy" decoding="async" width="1280" height="720"><figcaption>PSX Gouraud material</figcaption></figure><figure class="slide"><img src="img/rsp/n64_material.webp" alt="N64 material" loading="lazy" decoding="async" width="1280" height="720"><figcaption>N64 material</figcaption></figure><figure class="slide"><img src="img/rsp/retro_palettes.webp" alt="Retro palettes" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Retro palettes</figcaption></figure><figure class="slide"><img src="img/rsp/palettes_variants.webp" alt="Palette presets" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Palette presets</figcaption></figure><figure class="slide"><img src="img/rsp/dither_palette.webp" alt="Ordered dither" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Ordered dither</figcaption></figure><figure class="slide"><img src="img/rsp/one_bit_dither.webp" alt="1-bit dither" loading="lazy" decoding="async" width="1280" height="720"><figcaption>1-bit dither</figcaption></figure><figure class="slide"><img src="img/rsp/lcd_handheld.webp" alt="Handheld LCD" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Handheld LCD</figcaption></figure><figure class="slide"><img src="img/rsp/pixelate.webp" alt="Pixelate" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Pixelate</figcaption></figure><figure class="slide"><img src="img/rsp/phosphor_terminal.webp" alt="Phosphor terminal" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Phosphor terminal</figcaption></figure><figure class="slide"><img src="img/rsp/ascii_terminal.webp" alt="ASCII terminal" loading="lazy" decoding="async" width="1280" height="720"><figcaption>ASCII terminal</figcaption></figure><figure class="slide"><img src="img/rsp/halftone_comic.webp" alt="Halftone comic" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Halftone comic</figcaption></figure><figure class="slide"><img src="img/rsp/digital_glitch.webp" alt="Digital glitch" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Digital glitch</figcaption></figure><figure class="slide"><img src="img/rsp/cctv_camera.webp" alt="CCTV camera" loading="lazy" decoding="async" width="1280" height="720"><figcaption>CCTV camera</figcaption></figure><figure class="slide"><img src="img/rsp/night_vision.webp" alt="Night vision" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Night vision</figcaption></figure><figure class="slide"><img src="img/rsp/thermal_vision.webp" alt="Thermal vision" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Thermal vision</figcaption></figure><figure class="slide"><img src="img/rsp/lens_fisheye.webp" alt="Lens fisheye" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Lens fisheye</figcaption></figure><figure class="slide"><img src="img/rsp/retro_bloom.webp" alt="Retro bloom" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Retro bloom</figcaption></figure><figure class="slide"><img src="img/rsp/outline_toon.webp" alt="Toon outline" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Toon outline</figcaption></figure><figure class="slide"><img src="img/rsp/ntsc_composite.webp" alt="NTSC composite" loading="lazy" decoding="async" width="1280" height="720"><figcaption>NTSC composite</figcaption></figure><figure class="slide"><img src="img/rsp/film_grain_lut.webp" alt="Old film grain" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Old film grain</figcaption></figure><figure class="slide"><img src="img/rsp/retro_water.webp" alt="Retro water" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Retro water</figcaption></figure><figure class="slide"><img src="img/rsp/scrolling_lava.webp" alt="Scrolling lava" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Scrolling lava</figcaption></figure><figure class="slide"><img src="img/rsp/hologram.webp" alt="Hologram" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Hologram</figcaption></figure><figure class="slide"><img src="img/rsp/dither_transparency.webp" alt="Dither transparency" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Dither transparency</figcaption></figure><figure class="slide"><img src="img/rsp/retro_sky.webp" alt="Retro sky" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Retro sky</figcaption></figure></div>
+<div class="galnav"><button type="button" class="ghost prev" aria-label="Previous picture">&larr;</button><span class="count" aria-live="polite"></span><button type="button" class="ghost next" aria-label="Next picture">&rarr;</button></div>
+</div></div></div>
+
+<div class="band"><div class="wrap cols">
+<div><h3>Requirements</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>Godot 4.8</b><span>The version it was tested on. Godot 4 only, no Godot 3 or Unity version.</span></li>
+<li><b>Compatibility renderer</b><span>Tested there. Written for Forward+ and Mobile too, but not yet tested on them.</span></li>
+<li><b>GDShader source</b><span>No plugins or extensions to install.</span></li></ul></div>
+<div><h3>What's in the download</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>27 .gdshader files and 75 presets</b><span>Drag a preset onto a mesh, sky or the post stack.</span></li>
+<li><b>Post stack scene</b><span>18 effects in a sensible order, toggled in the Inspector or from code.</span></li>
+<li><b>Two demo scenes</b><span>The 40-look demo and a materials showcase.</span></li>
+<li><b>README</b><span>Install steps and a settings table for every shader.</span></li></ul></div>
+<div><h3>Licence in short</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>You can</b><span>Use it in unlimited commercial and free games, change the shaders, and share it with your team for that project.</span></li>
+<li><b>You can't</b><span>Resell or share the shaders on their own, or put them in another asset pack or tool for developers.</span></li></ul>
+<details><summary>Read the full licence</summary><pre>RETRO SHADER PACK FOR GODOT 4 - ASSET LICENCE
+
+PLAIN-LANGUAGE DRAFT. The seller should review this text (and ideally have it
+checked by someone qualified) before publishing. It is not legal advice.
+
+Copyright (c) 2026 Tyler Degen, trading as CloudLabs. All rights reserved except as granted below.
+
+1. Who this licence is for
+   This licence is granted to the person or company who bought the
+   Retro Shader Pack (the &quot;Pack&quot;) from the seller&#x27;s itch.io page or the CloudLabs
+   store at cloudlabs.quest (the &quot;Buyer&quot;).
+
+2. What the Buyer MAY do
+   a. Use the Pack in an unlimited number of games, apps and other interactive
+      projects, commercial or non-commercial.
+   b. Modify, combine and adapt the shaders, scripts, presets and scenes in the
+      Pack for use in those projects.
+   c. Sell and distribute those projects (including their compiled builds and
+      exported files) without paying the seller any further fee or royalty.
+   d. Share the Pack with team members working on the same project, as long as
+      it is only used for that project.
+   e. Show the Pack&#x27;s effects in screenshots, trailers, streams and devlogs.
+
+3. What the Buyer MAY NOT do
+   a. Resell, give away, share or publish the Pack, or any shader source,
+      script, preset or scene from it, on its own, whether changed or unchanged.
+   b. Include the Pack, or any part of its source, in another asset pack,
+      template, shader library, plugin, tool or course material that is sold or
+      given to other developers.
+   c. Claim the Pack, or any part of its source, as the Buyer&#x27;s own original
+      work for sale or distribution as an asset.
+
+   Shipping the Pack inside a game is fine even where the game&#x27;s files can be
+   opened or extracted, as long as the shaders are not offered to others as a
+   separate asset.
+
+4. Credit
+   Credit is appreciated but not required.
+
+5. No warranty
+   The Pack is provided &quot;as is&quot;, without warranty of any kind. The seller is
+   not liable for any claim, damage or loss arising from its use.
+
+6. Ending the licence
+   If the Buyer breaks this licence, the rights granted here end. Games already
+   released before that point are not affected unless they themselves break
+   section 3.
+
+7. Generative AI
+   Parts of the Pack (shader code, scripts and documentation) were written with
+   the help of generative AI and then tested by the seller.
+
+Tyler Degen, trading as CloudLabs - cloud@cloudlabs.quest - https://cloudlabs.quest
+</pre></details></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><div class="ai"><b>Made with AI</b><p>The shader code, scripts, documentation, demo scenes and store pictures in this pack were made with the help of generative AI (Claude). Every effect was test-rendered in Godot 4.8.</p></div></div></div>
+</section>
+
+<!-- ================= SURVIVAL BUILDING KIT ================= -->
+<section class="view" id="v-survival-building-kit">
+<div class="prodhead band"><div class="wrap prod">
+<div><div class="media"><img src="img/sbk/03_build_ghost.webp" alt="Building a wall: the ghost preview snaps to the foundation and shows support 100%" width="1280" height="720"></div>
+<p style="color:#e3d8f0;margin:12px 0 0;font-size:15px">The ghost preview snaps to the foundation and shows how well the piece would be supported.</p></div>
+<aside class="buybox">
+<h1>Survival Building Kit for Godot 4</h1>
+<p class="price"><span data-price="survival-building-kit"></span> <small>USD</small></p>
+<a class="buy" data-buy="survival-building-kit" href="#">Buy now</a>
+<p class="phnote" data-ph="survival-building-kit"><span class="todo">Placeholder</span> Checkout link not set yet</p>
+<a class="itch" data-itch="survival-building-kit" href="#" hidden>Also on itch.io</a>
+<ul class="facts"><li>10 snap-together pieces</li><li>Support, collapse and demolish refunds</li><li>Save and load whole bases</li><li>Godot 4.4 and newer (tested on 4.4.1 and 4.8)</li><li>Pure GDScript, 89 automated tests</li></ul>
+</aside>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>The building system players expect from a survival game</h2>
+<div class="big"><div><b>10</b>ready pieces</div><div><b>89</b>automated tests</div><div><b>4.4<em>+</em></b>Godot versions</div><div><b>0</b>C++ or extensions</div></div>
+<ul class="feat"><li><b>10 ready pieces</b><span>Foundation, floor, wall, doorway, window wall, door, roof, sloped wall, pillar and stairs, with tiling wood, stone and shingle textures</span></li><li><b>Socket snapping</b><span>Named sockets on each piece say what they accept, and you can set them up in the editor for your own pieces</span></li><li><b>Ghost preview</b><span>Green when a spot works, red with the reason when it doesn&#x27;t: blocked, not enough support, too steep</span></li><li><b>Structural support</b><span>Pieces weaken the further they are from the ground, with a blue to red stability view</span></li><li><b>Demolish and collapse</b><span>Refunds when you demolish, and unsupported pieces fall as debris</span></li><li><b>Costs and inventory</b><span>Every piece has a cost. Use the small built-in inventory or connect your own</span></li><li><b>Save and load</b><span>A whole base saves to a small JSON layout, doors included</span></li><li><b>Polished HUD</b><span>Piece icons, a crosshair that turns green or red, a tip that says why, materials and controls panels</span></li><li><b>Building that feels good</b><span>Hold to place a row, Q and R to rotate, right click to back out, a small pop when a piece lands</span></li><li><b>Demo and tests</b><span>First-person demo with a starter hut, and 89 automated tests</span></li></ul>
+</div></div>
+
+<div class="band alt"><div class="wrap"><h2>Screenshots</h2><div class="gal" id="g-sbk">
+<div class="track" tabindex="0" aria-label="Screenshots"><figure class="slide"><img src="img/sbk/03_build_ghost.webp" alt="Ghost preview snapping a wall onto the foundation" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Ghost preview snapping a wall onto the foundation</figcaption></figure><figure class="slide"><img src="img/sbk/05_stability_view.webp" alt="Stability view: blue is strong, red is weak" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Stability view: blue is strong, red is weak</figcaption></figure><figure class="slide"><img src="img/sbk/04_not_enough_support.webp" alt="The kit refuses a piece that has too little support" loading="lazy" decoding="async" width="1280" height="720"><figcaption>The kit refuses a piece that has too little support</figcaption></figure><figure class="slide"><img src="img/sbk/07a_before_collapse.webp" alt="Just before a collapse" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Just before a collapse</figcaption></figure><figure class="slide"><img src="img/sbk/07_collapse.webp" alt="Unsupported pieces fall as debris" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Unsupported pieces fall as debris</figcaption></figure><figure class="slide"><img src="img/sbk/01_hut.webp" alt="The demo&#x27;s starter hut" loading="lazy" decoding="async" width="1280" height="720"><figcaption>The demo&#x27;s starter hut</figcaption></figure><figure class="slide"><img src="img/sbk/06_demolish.webp" alt="Demolish mode shows the refund first" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Demolish mode shows the refund first</figcaption></figure><figure class="slide"><img src="img/sbk/08_inside.webp" alt="Inside the hut" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Inside the hut</figcaption></figure><figure class="slide"><img src="img/sbk/09_play_mode.webp" alt="Play mode, with the HUD hidden" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Play mode, with the HUD hidden</figcaption></figure><figure class="slide"><img src="img/sbk/02_hut_side.webp" alt="Side view of the hut" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Side view of the hut</figcaption></figure><figure class="slide"><img src="img/sbk/ui_before_after.webp" alt="The HUD before and after the latest polish" loading="lazy" decoding="async" width="1280" height="720"><figcaption>The HUD before and after the latest polish</figcaption></figure></div>
+<div class="galnav"><button type="button" class="ghost prev" aria-label="Previous picture">&larr;</button><span class="count" aria-live="polite"></span><button type="button" class="ghost next" aria-label="Next picture">&rarr;</button></div>
+</div></div></div>
+
+<div class="band"><div class="wrap cols">
+<div><h3>Requirements</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>Godot 4.4 or newer</b><span>Tested on 4.4.1 and 4.8. The automated tests run on both.</span></li>
+<li><b>Compatibility renderer</b><span>The screenshots come from it. Forward+ and Mobile weren't tested.</span></li>
+<li><b>Pure GDScript</b><span>No C++ or GDExtension. Copy the addon folder and turn the plugin on.</span></li></ul></div>
+<div><h3>Not included</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>Multiplayer syncing</b><span>It's built for single-player.</span></li>
+<li><b>Damage to pieces</b><span>Pieces can be demolished or collapse, but don't take damage.</span></li>
+<li><b>Final art</b><span>Clean grey-box pieces with tiling textures that you can ship or swap for your own.</span></li></ul></div>
+<div><h3>Licence in short</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>You can</b><span>Use and change it in as many games as you like, commercial ones included, and keep it in your team's private repository.</span></li>
+<li><b>You can't</b><span>Sell or share the kit on its own or in another pack, or put its source in a public repository.</span></li></ul>
+<details><summary>Read the full licence</summary><pre># Survival Building Kit license
+
+Copyright (c) 2026 Tyler Degen, trading as CloudLabs
+
+Buying the Survival Building Kit gives you a worldwide, non-exclusive,
+lasting license to use, change and include the kit (its scripts, scenes,
+resources, textures and documents) in games and other software you make,
+including commercial products, for as many projects as you like.
+
+You may not:
+
+- sell, give away or share the kit, or a changed copy of it, on its own or
+  as part of another asset pack, template or tool for developers;
+- put the kit&#x27;s source files in a public repository.
+
+Shipping the kit inside an exported game is fine, and so is keeping it in a
+private repository your team uses.
+
+The kit is provided as is, without warranty of any kind. The seller isn&#x27;t
+liable for any claim, damages or other liability arising from its use.
+
+Contact: cloud@cloudlabs.quest (https://cloudlabs.quest)
+</pre></details></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><div class="ai"><b>Made with AI</b><p>The code, building pieces, documentation and pictures in this kit were made with the help of generative AI (Claude). The 89 automated tests pass on Godot 4.4.1 and 4.8.</p></div></div></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="view" id="v-faq"><div class="band"><div class="wrap narrow">
+<h1 style="font-size:clamp(32px,4vw,46px)">Questions</h1><details><summary>How do I get my download?</summary><p>Checkout is run by Payhip. Once you&#x27;ve paid, Payhip gives you the download link and emails it to you, so you can download it again later.</p></details><details><summary>Which Godot versions do they work with?</summary><p>The Retro Shader Pack was tested on Godot 4.8. The Survival Building Kit was tested on Godot 4.4.1 and 4.8 and works with 4.4 and newer. Neither works with Godot 3.</p></details><details><summary>Which renderers were tested?</summary><p>Both packs were tested on Godot&#x27;s Compatibility renderer. They&#x27;re written to work on Forward+ and Mobile too, but those haven&#x27;t been tested yet.</p></details><details><summary>Can I use them in a commercial game?</summary><p>Yes. Use them in as many games as you like, paid or free. You just can&#x27;t resell or share the pack itself, or put it inside another asset pack. The full licence is on each product page.</p></details><details><summary>Were these made with AI?</summary><p>Yes. The code, documentation and store pictures were made with the help of generative AI (Claude), and every effect and feature was run and checked in Godot before release.</p></details><details><summary>Is tax added at checkout?</summary><p>Prices are in US dollars. Depending on where you live, Payhip may add VAT or sales tax at checkout and pays it to your tax office for us.</p></details><details><summary>Can I buy on itch.io instead?</summary><p>Yes, both packs are also on itch.io. It&#x27;s the same download either way.</p></details><details><summary>Something isn&#x27;t working. What do I do?</summary><p>Get in touch through the Support page with your Godot version, your renderer and what you&#x27;re seeing, and I&#x27;ll help you sort it out.</p></details>
+<p style="margin-top:24px">Still stuck? Head to <a href="#support">Support</a>. Refunds are covered in the <a href="#refunds">refund policy</a>.</p>
+</div></div></section>
+
+<!-- ================= SUPPORT ================= -->
+<section class="view" id="v-support"><div class="band"><div class="wrap narrow">
+<h1 style="font-size:clamp(32px,4vw,46px)">Support</h1>
+<p>I'm one person making these packs, and I read every message.</p>
+<p><b>Email:</b> <span data-email></span></p>
+<p>To help me fix things quickly, include:</p>
+<ul><li>which pack you bought and the email you used at checkout</li><li>your Godot version and renderer (Compatibility, Forward+ or Mobile)</li><li>what you expected and what happened, with a screenshot if you can</li></ul>
+<p>I usually reply within two business days.</p>
+<p>Lost your download? Search your inbox for the Payhip receipt, which has the link.</p>
+</div></div></section>
+
+<!-- ================= REFUNDS ================= -->
+<section class="view" id="v-refunds"><div class="band"><div class="wrap narrow">
+<h1 style="font-size:clamp(32px,4vw,46px)">Refund policy</h1>
+<p>These are digital downloads, so I don't give refunds just for a change of mind once you've downloaded a pack.</p>
+<p>If a pack doesn't work as described on its page and I can't fix it for you, I'll refund you in full. Email me through the <a href="#support">Support</a> page within 30 days of buying.</p>
+<p>If you bought by mistake, for example twice, tell me and I'll refund the extra purchase.</p>
+<p>Nothing in this policy takes away your rights under the Australian Consumer Law or the consumer laws of the country you live in.</p>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><b style="color:#fff;font-size:18px" data-name>CloudLabs</b><p style="margin:.4em 0 0;max-width:46ch">Godot 4 add-ons for retro looks and survival building. Packs are made with the help of AI and tested in Godot.</p></div>
+<ul><li><a href="#home">Shop</a></li><li><a href="#faq">FAQ</a></li><li><a href="#support">Support</a></li><li><a href="#refunds">Refund policy</a></li></ul>
+</div></footer>
+
+<dialog id="nocheck"><h3>Checkout isn't connected yet</h3><p>This button will open Payhip's checkout once the shop's Payhip product link is added.</p><form method="dialog"><button class="buy" style="width:100%">OK</button></form></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const S = window.STORE || {products:{}};
+const P = S.products || {};
+let todo = false;
+const tag = t => '<span class="todo">' + t + '</span>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyOk = k => /^[A-Za-z0-9]{2,20}$/.test(k || '');
+const httpsOk = u => /^https:\/\/[a-z0-9.-]+\.itch\.io(\/[\w\-./]*)?$/i.test(u || '');
+
+if (S.name) document.querySelectorAll('[data-name]').forEach(el => el.textContent = S.name);
+document.querySelectorAll('[data-price]').forEach(el => {
+  const p = P[el.dataset.price] || {};
+  el.textContent = p.price ? (S.currency || 'US$') + p.price : '';
+});
+let usePayhip = false;
+document.querySelectorAll('[data-buy]').forEach(a => {
+  const k = (P[a.dataset.buy] || {}).payhip;
+  if (keyOk(k)) {
+    usePayhip = true;
+    a.href = 'https://payhip.com/b/' + k;
+    a.classList.add('payhip-buy-button');
+    a.dataset.product = k; a.dataset.theme = 'none';
+  } else {
+    todo = true;
+    a.addEventListener('click', ev => { ev.preventDefault(); const d = document.getElementById('nocheck'); if (d.showModal) d.showModal(); });
+  }
+});
+document.querySelectorAll('[data-ph]').forEach(el => el.hidden = keyOk((P[el.dataset.ph] || {}).payhip));
+document.querySelectorAll('[data-itch]').forEach(a => {
+  const u = (P[a.dataset.itch] || {}).itch;
+  if (httpsOk(u)) { a.href = u; a.hidden = false; }
+});
+document.querySelectorAll('[data-email]').forEach(el => {
+  if (S.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) {
+    el.innerHTML = '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>';
+  } else { el.innerHTML = tag('To fill in') + ' your support email'; todo = true; }
+});
+if (!S.email) todo = true;
+document.getElementById('prev').hidden = !todo && !document.querySelector('#v-refunds .todo');
+if (usePayhip) { const s = document.createElement('script'); s.src = 'https://payhip.com/payhip.js'; document.head.appendChild(s); }
+
+const views = ['home','retro-shader-pack','survival-building-kit','faq','support','refunds'];
+const titles = {home:'', 'retro-shader-pack':'Retro Shader Pack', 'survival-building-kit':'Survival Building Kit', faq:'FAQ', support:'Support', refunds:'Refund policy'};
+const route = () => {
+  const h = location.hash.slice(1);
+  const v = views.includes(h) ? h : 'home';
+  views.forEach(x => document.getElementById('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  document.title = (titles[v] ? titles[v] + ' | ' : '') + (S.name || 'Store');
+  if (views.includes(h)) window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
+
+document.querySelectorAll('.gal').forEach(g => {
+  const tr = g.querySelector('.track'), sl = [...tr.children], cnt = g.querySelector('.count');
+  const cur = () => { const x = tr.scrollLeft; let best = 0, d = 1e9; sl.forEach((s,i) => { const dd = Math.abs(s.offsetLeft - tr.offsetLeft - x); if (dd < d) { d = dd; best = i; } }); return best; };
+  const go = i => { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({left: sl[i].offsetLeft - tr.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  const upd = () => cnt.textContent = (cur() + 1) + ' of ' + sl.length;
+  g.querySelector('.prev').addEventListener('click', () => go(cur() - 1));
+  g.querySelector('.next').addEventListener('click', () => go(cur() + 1));
+  tr.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); go(cur() + 1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur() - 1); } });
+  tr.addEventListener('scroll', () => requestAnimationFrame(upd), {passive: true});
+  upd();
+});
+}
+</script>
+</body>
+</html>
