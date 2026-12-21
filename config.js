@@ -1,5 +1,5 @@
 // Store settings. This is the only file you need to change to go live.
-// Leave a value as "" until you have it: the site shows a clear placeholder instead.
+// Leave a Payhip key as "" until you have it: that pack shows "Coming soon" instead of a buy button.
 window.STORE = {
   // Shop name.
   name: "CloudLabs",
@@ -22,6 +22,12 @@ window.STORE = {
     "survival-building-kit": {
       price: "19.99",
       payhip: "e9wnO",
+      itch: ""
+    },
+    "survival-inventory-kit": {
+      price: "14.99",
+      // Empty key: the store shows "Coming soon". Put the Payhip key here to turn on the buy button.
+      payhip: "",
       itch: ""
     }
   }

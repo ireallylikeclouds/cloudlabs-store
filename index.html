@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CloudLabs store</title>
-<meta name="claude:search" content="A storefront website for two Godot 4 game development add-ons: a Retro Shader Pack with 27 PSX, CRT, VHS and palette shaders, and a Survival Building Kit for snap-together base building. It has a home page, a page per product with screenshots, features, requirements, licence and buy button, plus FAQ, support and refund pages. CloudLabs shop with a bold plum and coral look with big screenshots, like an indie asset shop.">
-<meta name="description" content="Godot 4 add-ons: the Retro Shader Pack (27 retro shaders, 75 presets) and the Survival Building Kit (snap-together base building).">
+<meta name="claude:search" content="A storefront website for three Godot 4 game development add-ons: a Retro Shader Pack with 27 PSX, CRT, VHS and palette shaders, a Survival Building Kit for snap-together base building, and a Survival Inventory and Crafting Kit. It has a home page, a page per product with screenshots, features, requirements, licence and buy button, plus FAQ, support and refund pages. CloudLabs shop with a bold plum and coral look with big screenshots, like an indie asset shop.">
+<meta name="description" content="Godot 4 add-ons: the Retro Shader Pack (27 retro shaders, 75 presets), the Survival Building Kit (snap-together base building) and the Survival Inventory &amp; Crafting Kit (drag-and-drop bags, hotbar, chests and timed crafting).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +46,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.track:focus-visible{
 .btn,.buy{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
 .buy{background:var(--coral);color:var(--coralink)}
 .buy:hover{filter:brightness(1.07)}
+.buy.soon,.buy.soon:hover{background:transparent;color:inherit;border:2px dashed currentColor;cursor:default;filter:none;opacity:.85}
 .btn{background:transparent;color:inherit;border:2px solid currentColor}
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
 .perks b{display:block;font-size:19px;margin-bottom:4px}
@@ -91,8 +92,6 @@ footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-bet
 footer a{color:#fff}
 footer ul{list-style:none;padding:0;margin:0;display:flex;gap:6px 20px;flex-wrap:wrap}
 footer li a{display:inline-block;padding:10px 0}
-dialog{border:0;border-radius:14px;padding:24px;max-width:min(92vw,440px);background:var(--panel);color:var(--ink)}
-dialog::backdrop{background:rgb(20 10 30 / .6)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -101,14 +100,14 @@ dialog::backdrop{background:rgb(20 10 30 / .6)}
 <header><div class="wrap">
 <a class="logo" href="#home"><i aria-hidden="true"></i><span data-name>CloudLabs</span></a>
 <nav aria-label="Main">
-<a href="#home" data-nav="home">Shop</a><a href="#retro-shader-pack" data-nav="retro-shader-pack">Shaders</a><a href="#survival-building-kit" data-nav="survival-building-kit">Building kit</a><a href="#faq" data-nav="faq">FAQ</a><a href="#support" data-nav="support">Support</a>
+<a href="#home" data-nav="home">Shop</a><a href="#retro-shader-pack" data-nav="retro-shader-pack">Shaders</a><a href="#survival-building-kit" data-nav="survival-building-kit">Building kit</a><a href="#survival-inventory-kit" data-nav="survival-inventory-kit">Inventory kit</a><a href="#faq" data-nav="faq">FAQ</a><a href="#support" data-nav="support">Support</a>
 </nav></div></header>
 
 <main>
 <!-- ================= HOME ================= -->
 <section class="view" id="v-home">
 <div class="hero band"><div class="wrap">
-<h1>Godot 4 add-ons for retro looks and survival building</h1>
+<h1>Godot 4 add-ons for retro looks and survival games</h1>
 <p class="lede">Drop-in packs with full source, ready to use in your own games. Pay once, download straight away, and ship them in as many projects as you like.</p>
 <div class="pcards">
 <article class="pcard"><a href="#retro-shader-pack"><img src="img/rsp/shader-pack-cover.jpg" alt="Retro Shader Pack cover: one road scene shown as PSX with CRT, NES palette, thermal and night vision" width="630" height="500"></a>
@@ -117,6 +116,9 @@ dialog::backdrop{background:rgb(20 10 30 / .6)}
 <article class="pcard"><a href="#survival-building-kit"><img src="img/sbk/cover.webp" alt="Survival Building Kit cover: a wooden hut on a stone foundation with the build crosshair" width="630" height="500"></a>
 <div class="b"><h2>Survival Building Kit</h2><p>Snap-together base building with ghost preview, structural support, collapse, demolish refunds and save/load.</p>
 <div class="row"><span class="pp"><span data-price="survival-building-kit"></span></span><a class="btn" href="#survival-building-kit">See the kit</a><a class="buy" data-buy="survival-building-kit" href="#">Buy</a></div></div></article>
+<article class="pcard"><a href="#survival-inventory-kit"><img src="img/sik/inventory-kit-cover.png" alt="Survival Inventory and Crafting Kit cover: a backpack, a crafting panel and a hotbar" width="630" height="500"></a>
+<div class="b"><h2>Survival Inventory &amp; Crafting Kit</h2><p>Drag-and-drop backpack, hotbar and chests, with crafting stations and a timed crafting queue. Goes in as one scene.</p>
+<div class="row"><span class="pp"><span data-price="survival-inventory-kit"></span></span><a class="btn" href="#survival-inventory-kit">See the kit</a><a class="buy" data-buy="survival-inventory-kit" href="#">Buy</a></div></div></article>
 </div></div></div>
 <div class="band"><div class="wrap perks">
 <div><b>Full source</b><p>Plain GDShader and GDScript you can read, change and learn from.</p></div>
@@ -135,7 +137,7 @@ dialog::backdrop{background:rgb(20 10 30 / .6)}
 <h1>Retro Shader Pack for Godot 4</h1>
 <p class="price"><span data-price="retro-shader-pack"></span> <small>USD</small></p>
 <a class="buy" data-buy="retro-shader-pack" href="#">Buy now</a>
-<p class="phnote" data-ph="retro-shader-pack"><span class="todo">Placeholder</span> Checkout link not set yet</p>
+<p class="phnote" data-ph="retro-shader-pack" hidden>This one isn't on sale yet.</p>
 <a class="itch" data-itch="retro-shader-pack" href="#" hidden>Also on itch.io</a>
 <ul class="facts"><li>27 shaders and 75 presets</li><li>Drop-in post stack with 18 effects</li><li>Demo with 40 ready-made looks</li><li>Godot 4.8, Compatibility renderer tested</li><li>GDShader source included</li></ul>
 </aside>
@@ -234,7 +236,7 @@ Tyler Degen, trading as CloudLabs - cloud@cloudlabs.quest - https://cloudlabs.qu
 <h1>Survival Building Kit for Godot 4</h1>
 <p class="price"><span data-price="survival-building-kit"></span> <small>USD</small></p>
 <a class="buy" data-buy="survival-building-kit" href="#">Buy now</a>
-<p class="phnote" data-ph="survival-building-kit"><span class="todo">Placeholder</span> Checkout link not set yet</p>
+<p class="phnote" data-ph="survival-building-kit" hidden>This one isn't on sale yet.</p>
 <a class="itch" data-itch="survival-building-kit" href="#" hidden>Also on itch.io</a>
 <ul class="facts"><li>10 snap-together pieces</li><li>Support, collapse and demolish refunds</li><li>Save and load whole bases</li><li>Godot 4.4 and newer (tested on 4.4.1 and 4.8)</li><li>Pure GDScript, 89 automated tests</li></ul>
 </aside>
@@ -290,9 +292,85 @@ Contact: cloud@cloudlabs.quest (https://cloudlabs.quest)
 <div class="band" style="padding-top:0"><div class="wrap"><div class="ai"><b>Made with AI</b><p>The code, building pieces, documentation and pictures in this kit were made with the help of generative AI (Claude). The 89 automated tests pass on Godot 4.4.1 and 4.8.</p></div></div></div>
 </section>
 
+<!-- ================= SURVIVAL INVENTORY & CRAFTING KIT ================= -->
+<section class="view" id="v-survival-inventory-kit">
+<div class="prodhead band"><div class="wrap prod">
+<div><div class="media"><img src="img/sik/03_bag.webp" alt="The backpack and crafting panel open: an iron axe recipe shows what you have and need, and three crafts are queued" width="1280" height="720"></div>
+<p style="color:#e3d8f0;margin:12px 0 0;font-size:15px">The crafting panel shows what you have and what you still need, with the queue running underneath.</p></div>
+<aside class="buybox">
+<h1>Survival Inventory &amp; Crafting Kit for Godot 4</h1>
+<p class="price"><span data-price="survival-inventory-kit"></span> <small>USD</small></p>
+<a class="buy" data-buy="survival-inventory-kit" href="#">Buy now</a>
+<p class="phnote" data-ph="survival-inventory-kit" hidden>This one isn't on sale yet.</p>
+<a class="itch" data-itch="survival-inventory-kit" href="#" hidden>Also on itch.io</a>
+<ul class="facts"><li>Backpack, hotbar, chests and crafting</li><li>Goes in as one scene</li><li>23 demo items with icons, 15 recipes</li><li>Godot 4.4 and newer (tested on 4.4.1 and 4.8)</li><li>Pure GDScript, 178 automated tests</li></ul>
+</aside>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Bags, chests and crafting for your survival game, ready to drop in</h2>
+<div class="big"><div><b>23</b>demo items with icons</div><div><b>15</b>recipes</div><div><b>178</b>automated tests</div><div><b>4.4<em>+</em></b>Godot versions</div></div>
+<ul class="feat"><li><b>Drag and drop</b><span>Drag to move, merge or swap a stack, Ctrl+drag one item, right-click to split, Shift+click to send it to the bag, hotbar or chest</span></li><li><b>Hotbar and backpack</b><span>9 hotbar slots on keys 1 to 9 and the mouse wheel, plus a 24-slot bag with a sort button. Both sizes are settings</span></li><li><b>Crafting panel</b><span>Categories, search, a craftable-now filter, have and need counts, and Craft, x5 and All buttons</span></li><li><b>Timed crafting queue</b><span>A progress bar, click to cancel with a full refund, and finished items wait for room when your bags are full</span></li><li><b>Crafting stations</b><span>Workbench, campfire, forge or your own. Crafting pauses when the player walks away from the station</span></li><li><b>Chests and crates</b><span>Open any inventory as a container, with quick move both ways</span></li><li><b>Two themes</b><span>Slate is dark and Parchment is light. Every colour sits in one palette you can copy and change</span></li><li><b>Save and load</b><span>One call each way to plain JSON. Items you delete from your game later are skipped, so they don&#x27;t break a save</span></li><li><b>Drop-in HUD</b><span>Add one scene, choose your item database, and give or take items from code with one line</span></li><li><b>Tooltips and pickup notes</b><span>Item type, rarity and what it does on hover, and small notes when something lands in the bag</span></li></ul>
+</div></div>
+
+<div class="band alt"><div class="wrap"><h2>Screenshots</h2><div class="gal" id="g-sik">
+<div class="track" tabindex="0" aria-label="Screenshots"><figure class="slide"><img src="img/sik/03_bag.webp" alt="Backpack and crafting, with a queue running" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Backpack and crafting, with a queue running</figcaption></figure><figure class="slide"><img src="img/sik/05_crate.webp" alt="A supply crate open beside the backpack" loading="lazy" decoding="async" width="1280" height="720"><figcaption>A supply crate open beside the backpack</figcaption></figure><figure class="slide"><img src="img/sik/06_drag.webp" alt="Dragging a stack of logs onto the hotbar" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Dragging a stack of logs onto the hotbar</figcaption></figure><figure class="slide"><img src="img/sik/04_tooltip.webp" alt="Item tooltip on the hotbar" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Item tooltip on the hotbar</figcaption></figure><figure class="slide"><img src="img/sik/08_parchment.webp" alt="The Parchment theme" loading="lazy" decoding="async" width="1280" height="720"><figcaption>The Parchment theme</figcaption></figure><figure class="slide"><img src="img/sik/07_station.webp" alt="A recipe that needs a forge nearby" loading="lazy" decoding="async" width="1280" height="720"><figcaption>A recipe that needs a forge nearby</figcaption></figure><figure class="slide"><img src="img/sik/02_world.webp" alt="The demo, with pickup notes and the hotbar" loading="lazy" decoding="async" width="1280" height="720"><figcaption>The demo, with pickup notes and the hotbar</figcaption></figure></div>
+<div class="galnav"><button type="button" class="ghost prev" aria-label="Previous picture">&larr;</button><span class="count" aria-live="polite"></span><button type="button" class="ghost next" aria-label="Next picture">&rarr;</button></div>
+</div></div></div>
+
+<div class="band"><div class="wrap cols">
+<div><h3>Requirements</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>Godot 4.4 or newer</b><span>Tested on 4.4.1 and 4.8. The automated tests pass on both.</span></li>
+<li><b>Compatibility renderer</b><span>Tested there. It's all 2D interface, so Forward+ and Mobile should work too, but they weren't tested.</span></li>
+<li><b>Pure GDScript</b><span>No C++ or GDExtension. Copy the addon folder and turn the plugin on.</span></li></ul></div>
+<div><h3>Not included</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>Multiplayer syncing</b><span>It's built for single-player.</span></li>
+<li><b>Gamepad controls</b><span>The menus are made for mouse and keyboard.</span></li>
+<li><b>Equipment, durability and weight</b><span>There are no armour slots, tool wear or carry limits by weight.</span></li></ul></div>
+<div><h3>Licence in short</h3><ul class="feat" style="grid-template-columns:1fr">
+<li><b>You can</b><span>Use and change it in as many games as you like, commercial ones included, and share one purchase in a team of up to 5 on the same project.</span></li>
+<li><b>You can't</b><span>Sell, share or give away the kit or its source files on their own or in another pack.</span></li></ul>
+<details><summary>Read the full licence</summary><pre># Survival Inventory &amp; Crafting Kit: Licence
+
+Copyright (c) 2026 Tyler Degen, trading as CloudLabs.
+Contact: cloud@cloudlabs.quest
+
+This licence comes with your purchase of the Survival Inventory &amp; Crafting Kit (&quot;the Kit&quot;),
+which includes the add-on code, the demo, the demo item icons and the tests.
+
+## You may
+
+- Use the Kit in any number of games, apps and prototypes, free or commercial, for as long as you like.
+- Change the code, icons and themes as much as you want.
+- Ship the Kit as part of your compiled or exported game, including its source code where Godot
+  bundles scripts into the game files.
+- Use the Kit on every machine you work on. A small team (up to 5 people) working on the same
+  project may share one purchase.
+
+## You may not
+
+- Resell, share, re-upload or give away the Kit or its source files on their own, or as part of an
+  asset pack, template, plugin, course download or game kit, changed or unchanged.
+- Claim that you made the Kit.
+
+No credit is required in your game, though it is always appreciated.
+
+## No warranty
+
+The Kit is provided &quot;as is&quot;, without warranty of any kind. CloudLabs is not liable for any claim,
+damages or other liability arising from the use of the Kit.
+
+## Questions
+
+Email cloud@cloudlabs.quest. Replies within two business days.
+</pre></details></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><div class="ai"><b>Made with AI</b><p>The code, item icons, documentation and pictures in this kit were made with the help of generative AI (Claude). The 178 automated tests pass on Godot 4.4.1 and 4.8.</p></div></div></div>
+</section>
+
 <!-- ================= FAQ ================= -->
 <section class="view" id="v-faq"><div class="band"><div class="wrap narrow">
-<h1 style="font-size:clamp(32px,4vw,46px)">Questions</h1><details><summary>How do I get my download?</summary><p>Checkout is run by Payhip. Once you&#x27;ve paid, Payhip gives you the download link and emails it to you, so you can download it again later.</p></details><details><summary>Which Godot versions do they work with?</summary><p>The Retro Shader Pack was tested on Godot 4.8. The Survival Building Kit was tested on Godot 4.4.1 and 4.8 and works with 4.4 and newer. Neither works with Godot 3.</p></details><details><summary>Which renderers were tested?</summary><p>Both packs were tested on Godot&#x27;s Compatibility renderer. They&#x27;re written to work on Forward+ and Mobile too, but those haven&#x27;t been tested yet.</p></details><details><summary>Can I use them in a commercial game?</summary><p>Yes. Use them in as many games as you like, paid or free. You just can&#x27;t resell or share the pack itself, or put it inside another asset pack. The full licence is on each product page.</p></details><details><summary>Were these made with AI?</summary><p>Yes. The code, documentation and store pictures were made with the help of generative AI (Claude), and every effect and feature was run and checked in Godot before release.</p></details><details><summary>Is tax added at checkout?</summary><p>Prices are in US dollars. Depending on where you live, Payhip may add VAT or sales tax at checkout and pays it to your tax office for us.</p></details><details><summary>Can I buy on itch.io instead?</summary><p>Yes, both packs are also on itch.io. It&#x27;s the same download either way.</p></details><details><summary>Something isn&#x27;t working. What do I do?</summary><p>Get in touch through the Support page with your Godot version, your renderer and what you&#x27;re seeing, and I&#x27;ll help you sort it out.</p></details>
+<h1 style="font-size:clamp(32px,4vw,46px)">Questions</h1><details><summary>How do I get my download?</summary><p>Checkout is run by Payhip. Once you&#x27;ve paid, Payhip gives you the download link and emails it to you, so you can download it again later.</p></details><details><summary>Which Godot versions do they work with?</summary><p>The Retro Shader Pack was tested on Godot 4.8. The Survival Building Kit and the Survival Inventory &amp; Crafting Kit were tested on Godot 4.4.1 and 4.8 and work with 4.4 and newer. None of them work with Godot 3.</p></details><details><summary>Which renderers were tested?</summary><p>All three packs were tested on Godot&#x27;s Compatibility renderer. They&#x27;re written to work on Forward+ and Mobile too, but those haven&#x27;t been tested yet.</p></details><details><summary>Can I use them in a commercial game?</summary><p>Yes. Use them in as many games as you like, paid or free. You just can&#x27;t resell or share the pack itself, or put it inside another asset pack. The full licence is on each product page.</p></details><details><summary>Were these made with AI?</summary><p>Yes. The code, documentation and store pictures were made with the help of generative AI (Claude), and every effect and feature was run and checked in Godot before release.</p></details><details><summary>Is tax added at checkout?</summary><p>Prices are in US dollars. Depending on where you live, Payhip may add VAT or sales tax at checkout and pays it to your tax office for us.</p></details><details><summary>Can I buy on itch.io instead?</summary><p>The Retro Shader Pack and the Survival Building Kit are also on itch.io. It&#x27;s the same download either way.</p></details><details><summary>Something isn&#x27;t working. What do I do?</summary><p>Get in touch through the Support page with your Godot version, your renderer and what you&#x27;re seeing, and I&#x27;ll help you sort it out.</p></details>
 <p style="margin-top:24px">Still stuck? Head to <a href="#support">Support</a>. Refunds are covered in the <a href="#refunds">refund policy</a>.</p>
 </div></div></section>
 
@@ -318,11 +396,9 @@ Contact: cloud@cloudlabs.quest (https://cloudlabs.quest)
 </main>
 
 <footer class="band"><div class="wrap">
-<div><b style="color:#fff;font-size:18px" data-name>CloudLabs</b><p style="margin:.4em 0 0;max-width:46ch">Godot 4 add-ons for retro looks and survival building. Packs are made with the help of AI and tested in Godot.</p></div>
+<div><b style="color:#fff;font-size:18px" data-name>CloudLabs</b><p style="margin:.4em 0 0;max-width:46ch">Godot 4 add-ons for retro looks and survival games. Packs are made with the help of AI and tested in Godot.</p></div>
 <ul><li><a href="#home">Shop</a></li><li><a href="#faq">FAQ</a></li><li><a href="#support">Support</a></li><li><a href="#refunds">Refund policy</a></li></ul>
 </div></footer>
-
-<dialog id="nocheck"><h3>Checkout isn't connected yet</h3><p>This button will open Payhip's checkout once the shop's Payhip product link is added.</p><form method="dialog"><button class="buy" style="width:100%">OK</button></form></dialog>
 
 <script src="config.js"></script>
 <script>
@@ -349,8 +425,11 @@ document.querySelectorAll('[data-buy]').forEach(a => {
     a.classList.add('payhip-buy-button');
     a.dataset.product = k; a.dataset.theme = 'none';
   } else {
-    todo = true;
-    a.addEventListener('click', ev => { ev.preventDefault(); const d = document.getElementById('nocheck'); if (d.showModal) d.showModal(); });
+    // No Payhip key in config.js yet: visitors see "Coming soon" instead of a dead button.
+    a.removeAttribute('href');
+    a.setAttribute('aria-disabled', 'true');
+    a.classList.add('soon');
+    a.textContent = 'Coming soon';
   }
 });
 document.querySelectorAll('[data-ph]').forEach(el => el.hidden = keyOk((P[el.dataset.ph] || {}).payhip));
@@ -367,8 +446,8 @@ if (!S.email) todo = true;
 document.getElementById('prev').hidden = !todo && !document.querySelector('#v-refunds .todo');
 if (usePayhip) { const s = document.createElement('script'); s.src = 'https://payhip.com/payhip.js'; document.head.appendChild(s); }
 
-const views = ['home','retro-shader-pack','survival-building-kit','faq','support','refunds'];
-const titles = {home:'', 'retro-shader-pack':'Retro Shader Pack', 'survival-building-kit':'Survival Building Kit', faq:'FAQ', support:'Support', refunds:'Refund policy'};
+const views = ['home','retro-shader-pack','survival-building-kit','survival-inventory-kit','faq','support','refunds'];
+const titles = {home:'', 'retro-shader-pack':'Retro Shader Pack', 'survival-building-kit':'Survival Building Kit', 'survival-inventory-kit':'Survival Inventory & Crafting Kit', faq:'FAQ', support:'Support', refunds:'Refund policy'};
 const route = () => {
   const h = location.hash.slice(1);
   const v = views.includes(h) ? h : 'home';
